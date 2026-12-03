@@ -10,6 +10,7 @@ import {
   HeartPulse,
   LibraryBig,
   Sparkles,
+  ClipboardCheck,
 } from "lucide-react";
 import { projects } from "../data/portfolioData";
 
@@ -24,6 +25,7 @@ const iconMap = {
   "cloud-cog": CloudCog,
   gauge: Gauge,
   "audio-lines": AudioLines,
+  "clipboard-check": ClipboardCheck,
 };
 
 const accentClasses = {

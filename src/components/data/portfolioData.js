@@ -1,24 +1,48 @@
 export const experience = [
   {
-    company: "Grafieks - SDE Intern",
+    company: "Grafieks",
     link: "https://www.grafieks.com/",
     logo: "/company-logo/grafieks-logo.png",
-    points: [
-      "Developing end-to-end features for Grafieks' BI platform in GoLang, including cloud runtime environments and calculated fields.",
-      "Built and deployed Kubernetes-based infrastructure for container orchestration, including private registry setup with TLS authentication and multi-node cluster configuration.",
-      "Leading full-stack development from design to deployment, managing cloud infrastructure, data processing pipelines, and DevOps automation.",
+    period: "Feb 2025 - Nov 2026",
+    roles: [
+      {
+        title: "Software Engineer",
+        type: "Part-time",
+        period: "Aug 2025 - Present",
+        points: [
+          "Building and shipping features for Grafieks’ AI-powered BI platform across backend, infrastructure, and frontend.",
+          "Led development of Notebooks in Grafieks, enabling secure SQL and Python execution with AI-assisted workflows in a sandboxed environment.",
+          "Worked on Kubernetes-based architecture, networking, deployment, storage, and runtime isolation for scalable notebook execution.",
+          "Designed resilient systems for notebook sessions, reconnection, fault tolerance, and recovery from pod restarts.",
+        ],
+      },
+      {
+        title: "Software Engineer Intern",
+        type: "Internship",
+        period: "Feb 2025 - Jul 2025",
+        points: [
+          "Contributed to features including calculated fields, pivot tables, AI-powered BI workflows, and platform performance improvements.",
+        ],
+      },
     ],
-    period: "Feb 2025 - Present",
   },
   {
-    company: "Upsurge Labs - ML & Backend Intern",
+    company: "Upsurge Labs",
     link: "https://upsurge.io",
     logo: "/company-logo/upsurge-logo.png",
-    points: [
-      "Enhanced Cosmo's (cosmoflow.ai) web navigation and ML workflows using open-source models.",
-      "Built REST APIs and database CRUD microservices for LemmeBuild's low-code platform to simplify life and coding.",
-    ],
     period: "Aug 2024 - Nov 2024",
+    roles: [
+      {
+        title: "ML & Backend Intern",
+        type: "Internship",
+        period: "Aug 2024 - Nov 2024",
+        points: [
+          "Worked on Cosmo, a web-navigation AI agent project, from development to production, integrating ML models and data pipelines.",
+          "Built API-integration and database microservice blocks for LemmeBuild, a low-code PaaS platform.",
+          "Developed an RL model for a robotic-arm balance-control system as a curiosity project.",
+        ],
+      },
+    ],
   },
 ];
 
@@ -29,7 +53,7 @@ export const projectIconNames = {
   database: "database-zap",
   health: "heart-pulse",
   robotics: "bot",
-  animation: "sparkles",
+  appliquill: "clipboard-check",
   multicloud: "cloud-cog",
   metrics: "gauge",
   voice: "audio-lines",
@@ -136,15 +160,15 @@ export const projects = [
     cta: "watch it balance",
   },
   {
-    title: "Text-to-Animation",
+    title: "Appliquill",
     description:
-      "An experiment that uses an LLM and the 3Blue1Brown Manim library to turn natural-language prompts into explainable mathematical animations.",
-    image: "project-logo/tta.png",
-    link: "https://github.com/nehulbeans/text-to-animation",
-    icon: projectIconNames.animation,
-    type: "LLM / Manim",
-    accent: "coral",
-    cta: "animate an idea",
+      "A free, open-source Chrome extension that tracks job applications and autofills forms from your saved profile and learned answers. It asks before saving anything, keeps data local in your browser, and optionally syncs two ways with your own Notion database.",
+    image: "/project-logo/appliquill.png",
+    link: "https://appliquill.nehuls.space",
+    icon: projectIconNames.appliquill,
+    type: "Extension / JavaScript",
+    accent: "chartreuse",
+    cta: "track your applications",
   },
 ];
 

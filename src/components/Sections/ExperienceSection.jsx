@@ -1,4 +1,4 @@
-import { ArrowUpRight, BriefcaseBusiness, CircleDot } from "lucide-react";
+import { ArrowUpRight, CircleDot } from "lucide-react";
 import { experience } from "../data/portfolioData";
 
 export default function ExperienceSection({ sectionRef }) {
@@ -16,7 +16,7 @@ export default function ExperienceSection({ sectionRef }) {
         <div className="absolute bottom-4 left-[18px] top-4 w-px bg-zinc-200 dark:bg-zinc-800 sm:left-[22px]" />
 
         <div className="space-y-5">
-          {experience.map((item, index) => {
+          {experience.map((item) => {
             const isCurrent = item.period?.toLowerCase().includes("present");
 
             return (
@@ -79,22 +79,71 @@ export default function ExperienceSection({ sectionRef }) {
                     </span>
                   </div>
 
-                  <div className="relative mt-5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                    <ul className="space-y-3">
-                      {item.points.map((point, pointIndex) => (
-                        <li
-                          key={pointIndex}
-                          className="flex gap-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
-                        >
-                          <span
-                            className={`mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full ${
-                              isCurrent ? "bg-chartreuse-400" : "bg-coral-500"
-                            }`}
-                          />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="relative mt-5 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+                    <div className="relative pl-5">
+                      <div className="absolute bottom-2 left-[1.5px] top-2 w-px bg-zinc-200 dark:bg-zinc-800" />
+
+                      <div className="space-y-7">
+                        {item.roles.map((role) => {
+                          const isRoleCurrent = role.period
+                            ?.toLowerCase()
+                            .includes("present");
+
+                          return (
+                            <div
+                              key={`${item.company}-${role.title}`}
+                              className="relative"
+                            >
+                              <span
+                                className={`absolute -left-[23px] top-[7px] h-2.5 w-2.5 rounded-full ring-4 ring-gray-50 dark:ring-zinc-900/60 ${
+                                  isRoleCurrent
+                                    ? "bg-chartreuse-400"
+                                    : "bg-coral-500"
+                                }`}
+                              />
+
+                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                                <h4 className="text-base font-semibold text-zinc-900 dark:text-white sm:text-lg">
+                                  {role.title}
+                                </h4>
+
+                                <span className="rounded-full bg-zinc-200/80 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                                  {role.type}
+                                </span>
+
+                                {isRoleCurrent && (
+                                  <span className="rounded-full bg-chartreuse-400 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-zinc-900">
+                                    now
+                                  </span>
+                                )}
+                              </div>
+
+                              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                                {role.period}
+                              </p>
+
+                              <ul className="mt-3 space-y-3">
+                                {role.points.map((point, pointIndex) => (
+                                  <li
+                                    key={pointIndex}
+                                    className="flex gap-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400"
+                                  >
+                                    <span
+                                      className={`mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full ${
+                                        isRoleCurrent
+                                          ? "bg-chartreuse-400"
+                                          : "bg-coral-500"
+                                      }`}
+                                    />
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </a>
