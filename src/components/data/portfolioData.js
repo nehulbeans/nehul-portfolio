@@ -8,7 +8,7 @@ export const experience = [
       {
         title: "Software Engineer",
         type: "Part-time",
-        period: "Aug 2025 - Present",
+        period: "Aug 2025 - Nov 2026",
         points: [
           "Building and shipping features for Grafieks’ AI-powered BI platform across backend, infrastructure, and frontend.",
           "Led development of Notebooks in Grafieks, enabling secure SQL and Python execution with AI-assisted workflows in a sandboxed environment.",
@@ -17,7 +17,7 @@ export const experience = [
         ],
       },
       {
-        title: "Software Engineer Intern",
+        title: "SDE Intern",
         type: "Internship",
         period: "Feb 2025 - Jul 2025",
         points: [

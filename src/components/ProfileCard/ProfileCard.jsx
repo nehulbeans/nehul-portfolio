@@ -12,6 +12,12 @@ import {
 } from "lucide-react";
 import { skillTags } from "../data/portfolioData";
 import ProfileCardBack from "./ProfileCardBack";
+import GardenSprite from "../UI/GardenSprite";
+import { FLOWER_COLORS, makeSprite } from "../data/gardenSpec.mjs";
+
+const FLIP_SPRITES = FLOWER_COLORS.map((color) =>
+  makeSprite("flowers", "flower_tulip", 1, color, { small: true, w: 32, h: 32 })
+);
 
 const MAX_TAGS = 6;
 
@@ -30,10 +36,12 @@ const socialLinks = [
 
 export default function ProfileCard() {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [flowerIdx, setFlowerIdx] = useState(0);
 
   const flipCard = (event) => {
     event?.stopPropagation();
     setIsFlipped((value) => !value);
+    setFlowerIdx((i) => i + 1);
   };
 
   const stop = (event) => event.stopPropagation();
@@ -116,7 +124,9 @@ export default function ProfileCard() {
                 onClick={flipCard}
                 className="mx-auto mt-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400 transition-colors hover:text-coral-500"
               >
-                <RotateCw size={12} />
+                <span className="inline-flex h-4 w-4 items-end justify-center">
+                  <GardenSprite sprite={FLIP_SPRITES[flowerIdx % FLIP_SPRITES.length]} scale={1} />
+                </span>
                 flip for off-duty me
               </button>
             </div>

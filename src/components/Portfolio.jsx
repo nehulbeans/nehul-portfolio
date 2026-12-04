@@ -15,6 +15,7 @@ import ResumeSection from "./Sections/ResumeSection";
 import PhotographySection from "./Sections/PhotographySection";
 import ContactSection from "./Sections/ContactSection";
 import Footer from "./UI/Footer";
+import GrassDivider from "./UI/GrassDivider";
 
 export default function Portfolio() {
 
@@ -76,6 +77,7 @@ export default function Portfolio() {
               scrollToSection={scrollToSection}
               sectionRefs={sectionRefs}
             />
+            <GrassDivider seed={3} className="-mt-4 mb-0" />
             <ExperienceSection sectionRef={sectionRefs.experience} />
             <ProjectsSection sectionRef={sectionRefs.projects} />
             <GithubSection />

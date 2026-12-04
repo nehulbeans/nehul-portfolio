@@ -495,3 +495,57 @@ code {
         transition: none !important;
     }
 }
+
+
+/* ---------- Garden footer ---------- */
+.garden-sprite {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  animation: garden-sway 1.44s steps(12) infinite;
+}
+
+@keyframes garden-sway {
+  from { background-position-x: 0; }
+  to   { background-position-x: var(--strip-end); }
+}
+
+.garden-item {
+  transform-origin: bottom center;
+  transition: transform 0.18s ease-out;
+}
+.garden-item:hover {
+  transform: translateY(-5px) scale(1.08);
+}
+
+.garden-grow {
+  transform-origin: bottom center;
+  animation: garden-grow 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes garden-grow {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.garden-firefly {
+  opacity: 0;
+  animation: garden-firefly 5s ease-in-out infinite;
+}
+@keyframes garden-firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  50%      { opacity: 0.9; transform: translate(14px, -18px); }
+}
+
+/* pause when the footer is offscreen */
+.garden-paused .garden-sprite,
+.garden-paused .garden-firefly {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-sprite,
+  .garden-grow,
+  .garden-firefly { animation: none; }
+  .garden-item { transition: none; }
+}
