@@ -56,7 +56,7 @@ export default function ProfileCard() {
         <div className="profile-card-shadow" />
 
         <div
-          className="relative h-[590px] w-full transition-transform duration-700 [transform-style:preserve-3d]"
+          className="relative h-[590px] w-full transition-transform duration-700 [transform-style:preserve-3d] lg:h-[calc(100svh-8rem)] lg:min-h-[600px] lg:max-h-[650px]"
           style={{ transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
         >
           {/* FRONT */}
