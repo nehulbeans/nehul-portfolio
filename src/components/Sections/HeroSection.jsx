@@ -15,7 +15,7 @@ export default function HeroSection({ sectionRef }) {
       <div className="mx-auto flex max-w-3xl gap-5 px-4 lg:mx-0 lg:p-0">
         <span
           aria-hidden="true"
-          className="mt-1.5 hidden w-1 shrink-0 rounded-full bg-gradient-to-b from-coral-500 to-chartreuse-400 lg:block"
+          className="hidden w-[3px] shrink-0 self-stretch rounded-full bg-zinc-300 dark:bg-zinc-700 lg:block"
         />
         <p className="text-center text-base leading-7 text-gray-600 dark:text-zinc-400 lg:text-left lg:text-xl lg:leading-8">
           Infrastructure and performant systems are my thing. When the problem

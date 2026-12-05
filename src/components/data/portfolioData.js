@@ -63,7 +63,7 @@ export const projects = [
   {
     title: "MultiCloud PaaS Platform",
     description:
-      "A Go-based platform for multi-cloud deployment and infrastructure management. It provides scalable workflows for deploying, operating, and managing applications across multiple cloud providers.",
+      "Go platform to deploy, operate and manage apps across multiple cloud providers from one place.",
     image: "/project-logo/multicloud-paas-platform.png",
     link: "https://github.com/nehulbeans/multicloud-paas-platform",
     icon: projectIconNames.multicloud,
@@ -74,7 +74,7 @@ export const projects = [
   {
     title: "ShardMetrics",
     description:
-      "A concurrent, sharded in-memory metrics aggregation service built with Go, PostgreSQL, and Go kit. It ingests high-volume events, routes them using hash-based shard keys, aggregates counters and unique users with lock-protected shards, and periodically flushes batched results to PostgreSQL using transactions.",
+      "Go service that shards high-volume events by hash, aggregates in memory, and batch-flushes to PostgreSQL.",
     image: "/project-logo/shardmetrics.png",
     link: "https://github.com/nehulbeans/inMemoryAggregation",
     icon: projectIconNames.metrics,
@@ -85,7 +85,7 @@ export const projects = [
   {
     title: "F1nalyze",
     description:
-      "A predictive model for Formula 1 driver positions using regression, with extensive exploratory analysis and feature engineering. Ranked 23rd among 76 participants and outperformed 95 of 188 submissions in a Kaggle datathon.",
+      "Regression model that predicts F1 driver positions. Ranked 23rd of 76 in a Kaggle datathon.",
     image: "project-logo/f1.jpg",
     link: "https://github.com/nehulbeans/F1nalyze",
     icon: projectIconNames.formula,
@@ -96,7 +96,7 @@ export const projects = [
   {
     title: "Realtime Voice Agent",
     description:
-      "A real-time conversational voice AI agent built with LiveKit, Deepgram, Groq, and Cartesia. It handles speech-to-text, LLM responses, text-to-speech, interruption handling, and voice activity detection, while collecting latency and usage metrics for performance analysis.",
+      "Real-time voice AI agent on LiveKit, Deepgram, Groq and Cartesia, with interruption handling and latency metrics.",
     image: "/project-logo/voice-agent.png",
     link: "https://github.com/nehulbeans/voice-agent",
     icon: projectIconNames.voice,
@@ -107,7 +107,7 @@ export const projects = [
   {
     title: "Image Metadata Editor",
     description:
-      "A Go-based CLI tool for bulk image metadata editing. It corrects EXIF timestamps, preserves sequential time shifts, and extracts dates from filenames automatically.",
+      "Go CLI that bulk-fixes EXIF timestamps, keeps the time gaps between photos, and reads dates from filenames.",
     image: "project-logo/metadata-editor.png",
     link: "https://github.com/nehulbeans/metadata-editor",
     icon: projectIconNames.image,
@@ -118,7 +118,7 @@ export const projects = [
   {
     title: "Adv. Library Management System",
     description:
-      "A library management platform with REST APIs, borrowing workflows, fine tracking, advanced analytics, PostgreSQL, Prisma, and secure authentication. Deployed on Render.",
+      "Library API with borrowing workflows, fine tracking and analytics. PostgreSQL, Prisma, secure auth.",
     image: "project-logo/adv-lib.webp",
     link: "https://github.com/nehulbeans/adv-library-ms",
     icon: projectIconNames.library,
@@ -129,7 +129,7 @@ export const projects = [
   {
     title: "BabelFish.DB",
     description:
-      "A natural-language interface for conversational database queries. It infers database schemas and automates query generation so people can explore complex data without writing SQL manually.",
+      "Ask your database questions in plain English. It infers the schema and writes the queries for you.",
     image: "project-logo/babelfish.jpg",
     link: "https://babelfish-db.vercel.app",
     icon: projectIconNames.database,
@@ -140,7 +140,7 @@ export const projects = [
   {
     title: "MediMate",
     description:
-      "An ML-powered healthcare assistant with disease prediction, medicine availability tracking, and a vernacular AI assistant. Built with Django, Scikit-learn, and WebRTC.",
+      "ML healthcare assistant with disease prediction, medicine availability and a vernacular AI helper. Django, scikit-learn.",
     image: "project-logo/medimate.webp",
     link: "https://github.com/nehulbeans/medimate",
     icon: projectIconNames.health,
@@ -151,7 +151,7 @@ export const projects = [
   {
     title: "Robotic Arm RL",
     description:
-      "A reinforcement-learning experiment that teaches a two-segment robotic arm to stand and balance at 90 degrees inside a simulation environment.",
+      "Reinforcement learning teaches a two-segment robotic arm to stand and balance at 90° in simulation.",
     image: "project-logo/rob.jpg",
     link: "https://github.com/nehulbeans/roboticArmRL",
     icon: projectIconNames.robotics,
@@ -162,7 +162,7 @@ export const projects = [
   {
     title: "Appliquill",
     description:
-      "A free, open-source Chrome extension that tracks job applications and autofills forms from your saved profile and learned answers. It asks before saving anything, keeps data local in your browser, and optionally syncs two ways with your own Notion database.",
+      "Open-source Chrome extension that tracks job applications and autofills forms. Local-first, with optional Notion sync.",
     image: "/project-logo/appliquill.png",
     link: "https://appliquill.nehuls.space",
     icon: projectIconNames.appliquill,
@@ -292,4 +292,4 @@ export const instaPosts = [
 ];
 
 export const resumeUrl =
-  "https://drive.google.com/file/d/1SVRKQ7faTpssqUtPPuctbtkNpoJeEeV9/preview";
+  "https://drive.google.com/file/d/1Coc_HaxUYiiNCw3R9jJnA42iYY-6bz2K/preview";

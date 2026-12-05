@@ -47,9 +47,9 @@ function ProjectIcon({ project }) {
 
   return (
     <div
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-colors duration-200 ${accent.icon}`}
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${accent.icon}`}
     >
-      <Icon size={21} strokeWidth={1.7} />
+      <Icon size={18} strokeWidth={1.7} />
     </div>
   );
 }
@@ -64,7 +64,7 @@ export default function ProjectsSection({ sectionRef }) {
         </span>
       </h2>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {projects.map((project) => {
           const accent =
             accentClasses[project.accent] || accentClasses.coral;
@@ -75,7 +75,7 @@ export default function ProjectsSection({ sectionRef }) {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-tile group relative flex min-h-[270px] flex-col overflow-hidden rounded-3xl bg-gray-50 p-6 transition-colors duration-200 hover:bg-coral-50 dark:bg-zinc-900/60 dark:hover:bg-zinc-900"
+              className="project-tile group relative flex min-h-[190px] flex-col overflow-hidden rounded-3xl bg-gray-50 p-5 transition-colors duration-200 hover:bg-coral-50 dark:bg-zinc-900/60 dark:hover:bg-zinc-900"
             >
               <div className="flex items-start justify-between gap-4">
                 <ProjectIcon project={project} />
@@ -85,7 +85,7 @@ export default function ProjectsSection({ sectionRef }) {
                 </span>
               </div>
 
-              <div className="mt-auto pt-10">
+              <div className="mt-auto pt-5">
                 <div className="mb-2 flex items-center gap-2">
                   <span className={`h-px w-5 ${accent.line}`} />
 
@@ -94,16 +94,16 @@ export default function ProjectsSection({ sectionRef }) {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-semibold leading-tight text-zinc-900 transition-colors duration-200 group-hover:text-coral-500 dark:text-white">
+                <h3 className="text-lg font-semibold leading-tight text-zinc-900 transition-colors duration-200 group-hover:text-coral-500 dark:text-white">
                   {project.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                <p className="mt-2 line-clamp-2 text-[13px] leading-5 text-zinc-600 dark:text-zinc-400">
                   {project.description}
                 </p>
 
                 <p
-                  className={`mt-5 text-xs font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${accent.cta}`}
+                  className={`mt-3 text-xs font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${accent.cta}`}
                 >
                   {project.cta || "open the project"}{" "}
                   <span aria-hidden="true">↗</span>

@@ -47,7 +47,7 @@ export default function AwardsSection({ sectionRef }) {
         </h2>
 
         <span className="hidden pb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400 sm:block">
-          little wins, big smiles
+          proof I can ship under pressure
         </span>
       </div>
 

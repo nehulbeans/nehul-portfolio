@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Download,
-  Eye,
+  ExternalLink,
   FileText,
   LoaderCircle,
   Maximize2,
@@ -13,8 +13,17 @@ import {
 const pdfUrl = "/Nehul_Jain_Resume.pdf";
 
 export default function ResumeSection({ sectionRef }) {
+  const [mounted, setMounted] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Render the iframe only on the client so onLoad is always attached in time,
+  // and never let the spinner hang forever if a browser skips the load event.
+  useEffect(() => {
+    setMounted(true);
+    const timer = setTimeout(() => setLoaded(true), 3500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const closeModal = () => setIsModalOpen(false);
 
@@ -37,8 +46,6 @@ export default function ResumeSection({ sectionRef }) {
               a movie (starring me :P)
             </p>
           </div>
-
-
         </div>
 
         <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
@@ -82,30 +89,42 @@ export default function ResumeSection({ sectionRef }) {
           </div>
 
           {/* Compact PDF stage */}
-          <div className="relative h-[455px] bg-[#d8d5cf] sm:h-[600px] sm:p-1 dark:bg-[#11100f]">
+          <div className="relative h-[455px] bg-[#d8d5cf] dark:bg-[#11100f] sm:h-[600px] sm:p-1">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.08)_0.7px,transparent_0.7px)] bg-[size:14px_14px] opacity-25 dark:opacity-10" />
 
-            {!loaded && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 text-zinc-500 dark:text-zinc-400">
-                <LoaderCircle size={22} className="animate-spin text-coral-500" />
-                <span className="text-sm">opening résumé…</span>
-              </div>
-            )}
-
             <div className="relative mx-auto h-full max-w-[900px] overflow-hidden rounded-xl bg-white shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
-              <iframe
-                src={`${pdfUrl}#view=FitH&toolbar=0&navpanes=0`}
-                title="Nehul Jain resume"
-                onLoad={() => setLoaded(true)}
-                className={`h-full w-full transition-opacity duration-300 ${
-                  loaded ? "opacity-100" : "opacity-0"
-                }`}
-                style={{ border: "none" }}
-              />
+              {mounted && (
+                <iframe
+                  src={`${pdfUrl}#view=FitH&toolbar=0&navpanes=0`}
+                  title="Nehul Jain resume"
+                  onLoad={() => setLoaded(true)}
+                  className="h-full w-full"
+                  style={{ border: "none" }}
+                />
+              )}
+
+              {/* Loader overlay: sits on top, never hides the iframe itself */}
+              {!loaded && (
+                <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white/80 text-zinc-500 backdrop-blur-[1px] dark:bg-zinc-900/80 dark:text-zinc-400">
+                  <LoaderCircle size={22} className="animate-spin text-coral-500" />
+                  <span className="text-sm">opening résumé…</span>
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2 border-t border-zinc-200 bg-white px-5 py-3 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 sm:px-6">
+          {/* Fallback for browsers that can't preview PDFs inline */}
+          <div className="flex items-center justify-center gap-2 border-t border-zinc-200 bg-white px-5 py-3 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 sm:px-6">
+            <span>Preview not showing?</span>
+            <a
+              href={pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-coral-500 transition-colors hover:text-coral-600"
+            >
+              open it in a new tab
+              <ExternalLink size={12} strokeWidth={1.8} />
+            </a>
           </div>
         </div>
       </section>
