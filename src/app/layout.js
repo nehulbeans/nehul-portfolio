@@ -1,9 +1,23 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'Nehul Jain',
-  description: 'Curiosity-driven developer specializing in machine learning, backend development, and cloud technologies. Building innovative solutions with Python, GoLang, and modern web frameworks.',
-  keywords: ['Nehul Jain', 'Full Stack Developer', 'Backend Developer', 'Software Engineer', 'Python', 'GoLang', 'React', 'Next.js', 'Portfolio'],
+  metadataBase: new URL('https://nehuls.space'),
+  title: 'Nehul · backend dev with opinions',
+  description:
+    'Backend developer and cloud infrastructure enthusiast. I build performant systems with Go, Python, and modern web frameworks, and I like problems that need first-principles thinking.',
+  keywords: [
+    'Nehul Jain',
+    'backend developer',
+    'cloud infrastructure',
+    'Go developer',
+    'Python developer',
+    'system design',
+    'Next.js developer',
+    'React developer',
+    'portfolio',
+    'software engineer',
+    'Grafieks',
+  ],
   authors: [{ name: 'Nehul Jain', url: 'https://github.com/nehulbeans' }],
   creator: 'Nehul Jain',
 
@@ -12,18 +26,19 @@ export const metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://nehuls.space/',
-    siteName: 'Nehul Jain Portfolio',
-    title: 'Nehul Jain',
-    description: 'Curiosity-driven developer specializing in machine learning, backend development, and cloud technologies. Currently building innovative solutions at Grafieks.',
-    // images: [
-    //   {
-    //     url: 'https://your-portfolio-domain.com/og-image.png', // We'll create this
-    //     width: 1200,
-    //     height: 630,
-    //     alt: 'Nehul Jain - Full Stack Developer Portfolio',
-    //     type: 'image/png',
-    //   }
-    // ],
+    siteName: 'Nehul',
+    title: 'Nehul · backend dev with opinions',
+    description:
+      'Backend developer and cloud infrastructure enthusiast. I build performant systems with Go, Python, and modern web frameworks.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Nehul · backend dev with opinions',
+        type: 'image/png',
+      },
+    ],
   },
 
   // Twitter Card metadata
@@ -31,9 +46,10 @@ export const metadata = {
     card: 'summary_large_image',
     site: '@nehuljainn',
     creator: '@nehuljainn',
-    title: 'Nehul Jain',
-    description: 'Curiosity-driven developer specializing in machine learning, backend development, and cloud technologies.',
-    // images: ['https://your-portfolio-domain.com/og-image.png'],
+    title: 'Nehul · backend dev with opinions',
+    description:
+      'Backend developer and cloud infrastructure enthusiast. I build performant systems with Go, Python, and modern web frameworks.',
+    images: ['/og-image.png'],
   },
 
   // Additional metadata
@@ -51,7 +67,7 @@ export const metadata = {
 
   // Verification for search engines
   // verification: {
-  //   google: 'your-google-verification-code', // Add when you verify with Google
+  //   google: 'your-google-verification-code',
   // },
 }
 
